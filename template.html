@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流放之路 2 — 版本 1.0.1 补丁说明（泄露版 · 中文全译）</title>
+<style>
+:root{
+  --bg:#131010; --panel:#1b1717; --panel2:#221d1c;
+  --text:#e9e1d6; --muted:#9c9186; --line:#3a3130;
+  --gold:#c8a951; --gold-dim:#8d7538;
+  --buff:#43d17f; --nerf:#ff6161; --old:#8b8079;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Source Han Sans SC",-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.75; letter-spacing:.01em;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 96px}
+header.hero{
+  padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(200,169,81,.10),transparent 70%);
+}
+.kicker{color:var(--gold);font-size:13px;letter-spacing:.28em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:34px;line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:.01em}
+h1 small{display:block;font-size:15px;color:var(--muted);font-weight:400;margin-top:10px;letter-spacing:.02em}
+.meta{color:var(--muted);font-size:13.5px;margin-top:16px;line-height:1.9}
+.meta a{color:var(--gold-dim)}
+.legend{
+  margin:26px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--gold);border-radius:4px;font-size:14px;color:#cfc6b8;
+}
+.legend b{color:var(--gold)}
+.legend .row{display:flex;flex-wrap:wrap;gap:22px;margin-top:8px}
+.legend .row span{white-space:nowrap}
+
+nav.toc{
+  margin:30px 0 10px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  columns:2;column-gap:34px;font-size:14.5px;
+}
+nav.toc a{display:block;color:#d8cfc2;text-decoration:none;padding:3px 0;break-inside:avoid}
+nav.toc a:hover{color:var(--gold)}
+nav.toc .n{color:var(--gold-dim);margin-right:8px;font-variant-numeric:tabular-nums}
+
+h2.sec{
+  margin:58px 0 18px;padding:14px 0 12px;font-size:25px;font-weight:800;
+  border-bottom:2px solid var(--gold-dim);color:var(--gold);letter-spacing:.02em;
+}
+h2.sec:first-of-type{margin-top:34px}
+h3{font-size:18.5px;margin:34px 0 12px;color:#f0e8da;font-weight:700;
+   border-left:3px solid var(--gold-dim);padding-left:12px}
+h4{font-size:16px;margin:26px 0 10px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+p.lead{color:#cfc6b8;margin:0 0 14px}
+
+figure.shot{margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{padding:10px 14px;font-size:13.5px;line-height:1.7;color:#b9afa2;border-top:1px solid var(--line);background:var(--panel2)}
+
+details.spoiler{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:5px}
+details.spoiler>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:10px;list-style:none;user-select:none;background:var(--panel2);border-radius:4px}
+details.spoiler>summary::-webkit-details-marker{display:none}
+details.spoiler>summary::before{content:"▸";color:var(--gold-dim);display:inline-block;transition:transform .15s}
+details.spoiler[open]>summary::before{transform:rotate(90deg)}
+details.spoiler>summary:hover{color:#e8cf8a}
+.spoiler-date{font-size:12.5px;padding:2px 8px;border:1px solid var(--gold-dim);border-radius:3px;color:var(--gold);letter-spacing:.06em;font-weight:700}
+.spoiler-badge{margin-left:auto;font-size:12px;color:#9c9186;font-weight:400}
+.sic{font-size:12.5px;color:#9c9186;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin:0 4px;vertical-align:1px;white-space:nowrap}
+.spoiler-body{padding:4px 18px 18px}
+.spoiler-body h4:first-child{margin-top:16px}
+code{background:#2a2321;padding:1px 5px;border-radius:3px;font-size:13px;color:#d8b98a}
+
+ul.pn{list-style:none;padding:0;margin:0 0 8px}
+ul.pn>li{position:relative;padding:5px 0 5px 20px;border-bottom:1px dashed rgba(255,255,255,.045)}
+ul.pn>li:before{content:"";position:absolute;left:4px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--gold-dim)}
+ul.pn ul{list-style:none;padding:0;margin:8px 0 4px}
+ul.pn ul>li{position:relative;padding:4px 0 4px 16px;color:#d6cdc0}
+ul.pn ul>li:before{content:"–";position:absolute;left:0;top:4px;color:#6d6259}
+ul.pn ul ul>li:before{content:"·"}
+
+b{color:#fff;font-weight:700}
+
+.buff{color:var(--buff);font-weight:700;background:rgba(67,209,127,.10);
+      padding:0 3px;border-radius:3px;border-bottom:1px solid rgba(67,209,127,.35)}
+.nerf{color:var(--nerf);font-weight:700;background:rgba(255,97,97,.10);
+      padding:0 3px;border-radius:3px;border-bottom:1px solid rgba(255,97,97,.35)}
+.old{color:var(--old);text-decoration:line-through;text-decoration-thickness:1px;
+     text-decoration-color:rgba(139,128,121,.9)}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:2px;margin-left:6px;
+     vertical-align:2px;font-weight:700;letter-spacing:.05em}
+.tag.new{background:rgba(200,169,81,.16);color:var(--gold);border:1px solid rgba(200,169,81,.4)}
+.tag.buff{background:rgba(67,209,127,.14);color:var(--buff);border:1px solid rgba(67,209,127,.4)}
+.tag.nerf{background:rgba(255,97,97,.14);color:var(--nerf);border:1px solid rgba(255,97,97,.4)}
+
+table.hl{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0 6px}
+table.hl th,table.hl td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+table.hl th{background:var(--panel2);color:var(--gold);font-weight:700;white-space:nowrap}
+table.hl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+
+footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:2}
+footer a{color:var(--gold-dim)}
+section.changelog{margin:28px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.cl-head{padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:800;color:var(--gold);font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.cl-head b{color:#fff}
+.cl-sub{font-size:12.5px;color:var(--muted);font-weight:400}
+.cl-wrap{overflow-x:auto}
+table.cl-table{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cl-table th,table.cl-table td{padding:9px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.05)}
+table.cl-table th{background:rgba(255,255,255,.02);color:var(--gold);font-weight:700;white-space:nowrap}
+.cl-ver{display:inline-block;font-weight:800;color:var(--gold);font-size:12px;border:1px solid var(--gold-dim);border-radius:3px;padding:0 6px;letter-spacing:.04em}
+.cl-date{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl-tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:2px;margin-right:6px;font-weight:700}
+.cl-tag.new{background:rgba(200,169,81,.16);color:var(--gold);border:1px solid rgba(200,169,81,.4)}
+.cl-tag.fix{background:rgba(120,170,255,.12);color:#8fb6f5;border:1px solid rgba(120,170,255,.35)}
+.cl-tag.base{background:rgba(255,255,255,.06);color:#cfc6b8;border:1px solid rgba(255,255,255,.18)}
+.cl-foot{margin:0;padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+table.mini{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 16px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.mini th{background:var(--panel2);color:var(--gold);white-space:nowrap;font-weight:700}
+table.mini td:first-child{white-space:nowrap;color:#d8cfc2}
+table.mini tr:nth-child(even) td{background:rgba(255,255,255,.012)}
+
+@media print{
+  body{background:#fff;color:#1a1a1a;font-size:12pt}
+  header.hero{background:none;border-bottom:2px solid #c8a951}
+  h1,h2.sec,h3,b{color:#000}
+  h2.sec{color:#7a5c12;border-bottom-color:#c8a951}
+  h3{border-left-color:#c8a951}
+  nav.toc{display:none}
+  .legend{background:#f7f4ee;border-color:#ddd;color:#333}
+  .legend b{color:#7a5c12}
+  ul.pn>li{color:#1a1a1a}
+  ul.pn ul>li{color:#333}
+  table.hl th{background:#f2ede2;color:#5c470f}
+  table.hl td,table.hl th{border-color:#ccc}
+  .buff{color:#0a7d3f;background:none;border-bottom-color:#0a7d3f}
+  .nerf{color:#b30000;background:none;border-bottom-color:#b30000}
+  .old{color:#777}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px 64px}
+  nav.toc{columns:1}
+  h1{font-size:26px}
+  h2.sec{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Path of Exile 2 · Version 1.0.1 (Leaked)</p>
+  <h1>版本 1.0.1 补丁说明
+    <small>Path of Exile 2 — Version 1.0.1 Patch Notes（泄露版）· 中文全译</small>
+  </h1>
+  <p class="meta">
+    原文发布于 2026 年 12 月 16 日 · 原文：<a href="https://pathofexile2.com/community/post/12865" target="_blank" rel="noopener">pathofexile2.com/community/post/12865</a>
+    ｜ 参考：<a href="https://www.poe2wiki.net/wiki/Version_1.0.0c" target="_blank" rel="noopener">官方 Wiki</a> ·
+    <a href="https://poe2db.tw/cn/" target="_blank" rel="noopener">POE2DB</a><br>
+    1.0.0 正式版的完整公告译文见：<a href="https://divercrow7.github.io/poe2-patch-notes-zh/" target="_blank" rel="noopener">poe2-patch-notes-zh</a>
+  </p>
+  <div class="legend">
+    <b>阅读说明｜颜色标注规则</b><br>
+    本文对「技能/物品/天赋的新旧数值对比」做了标色，方便一眼看出本次改动的强弱走向：
+    <div class="row">
+      <span><span class="buff">绿色</span> = 增强（数值上调、效果新增）</span>
+      <span><span class="nerf">红色</span> = 削弱（数值下调、效果移除）</span>
+      <span><span class="old">灰色删除线</span> = 1.0 之前的旧数值</span>
+    </div>
+    仅描述性修正、纯机制重做、Bug 修复不上色。文中数值均以补丁公告原文为准。
+  </div>
+</header>
+
+<!--CHANGELOG-->
+
+<!--TOC-->
+
+<!--CONTENT-->
+
+<footer>
+  <p>本译文由 AI 辅助翻译，术语参考《流放之路 2》官方中文客户端、<a href="https://poe2db.tw/cn/" target="_blank" rel="noopener">POE2DB</a> 与 <a href="https://www.poe2wiki.net/wiki/Version_1.0.0c" target="_blank" rel="noopener">POE2 Wiki</a> 校对。</p>
+  <p>原文版权归 Grinding Gear Games 所有。若与官方中文公告存在差异，以官方为准。</p>
+</footer>
+
+</div>
+<script>
+window.addEventListener('beforeprint', function () {
+  document.querySelectorAll('details.spoiler').forEach(function (d) { d.open = true; });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流放之路 2 — 版本 1.0.1 补丁说明（泄露版 · 中文全译）</title>
+<style>
+:root{
+  --bg:#131010; --panel:#1b1717; --panel2:#221d1c;
+  --text:#e9e1d6; --muted:#9c9186; --line:#3a3130;
+  --gold:#c8a951; --gold-dim:#8d7538;
+  --buff:#43d17f; --nerf:#ff6161; --old:#8b8079;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Source Han Sans SC",-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.75; letter-spacing:.01em;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 96px}
+header.hero{
+  padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(200,169,81,.10),transparent 70%);
+}
+.kicker{color:var(--gold);font-size:13px;letter-spacing:.28em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:34px;line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:.01em}
+h1 small{display:block;font-size:15px;color:var(--muted);font-weight:400;margin-top:10px;letter-spacing:.02em}
+.meta{color:var(--muted);font-size:13.5px;margin-top:16px;line-height:1.9}
+.meta a{color:var(--gold-dim)}
+.legend{
+  margin:26px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--gold);border-radius:4px;font-size:14px;color:#cfc6b8;
+}
+.legend b{color:var(--gold)}
+.legend .row{display:flex;flex-wrap:wrap;gap:22px;margin-top:8px}
+.legend .row span{white-space:nowrap}
+
+nav.toc{
+  margin:30px 0 10px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  columns:2;column-gap:34px;font-size:14.5px;
+}
+nav.toc a{display:block;color:#d8cfc2;text-decoration:none;padding:3px 0;break-inside:avoid}
+nav.toc a:hover{color:var(--gold)}
+nav.toc .n{color:var(--gold-dim);margin-right:8px;font-variant-numeric:tabular-nums}
+
+h2.sec{
+  margin:58px 0 18px;padding:14px 0 12px;font-size:25px;font-weight:800;
+  border-bottom:2px solid var(--gold-dim);color:var(--gold);letter-spacing:.02em;
+}
+h2.sec:first-of-type{margin-top:34px}
+h3{font-size:18.5px;margin:34px 0 12px;color:#f0e8da;font-weight:700;
+   border-left:3px solid var(--gold-dim);padding-left:12px}
+h4{font-size:16px;margin:26px 0 10px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+p.lead{color:#cfc6b8;margin:0 0 14px}
+
+figure.shot{margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{padding:10px 14px;font-size:13.5px;line-height:1.7;color:#b9afa2;border-top:1px solid var(--line);background:var(--panel2)}
+
+details.spoiler{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:5px}
+details.spoiler>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:10px;list-style:none;user-select:none;background:var(--panel2);border-radius:4px}
+details.spoiler>summary::-webkit-details-marker{display:none}
+details.spoiler>summary::before{content:"▸";color:var(--gold-dim);display:inline-block;transition:transform .15s}
+details.spoiler[open]>summary::before{transform:rotate(90deg)}
+details.spoiler>summary:hover{color:#e8cf8a}
+.spoiler-date{font-size:12.5px;padding:2px 8px;border:1px solid var(--gold-dim);border-radius:3px;color:var(--gold);letter-spacing:.06em;font-weight:700}
+.spoiler-badge{margin-left:auto;font-size:12px;color:#9c9186;font-weight:400}
+.sic{font-size:12.5px;color:#9c9186;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin:0 4px;vertical-align:1px;white-space:nowrap}
+.spoiler-body{padding:4px 18px 18px}
+.spoiler-body h4:first-child{margin-top:16px}
+code{background:#2a2321;padding:1px 5px;border-radius:3px;font-size:13px;color:#d8b98a}
+
+ul.pn{list-style:none;padding:0;margin:0 0 8px}
+ul.pn>li{position:relative;padding:5px 0 5px 20px;border-bottom:1px dashed rgba(255,255,255,.045)}
+ul.pn>li:before{content:"";position:absolute;left:4px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--gold-dim)}
+ul.pn ul{list-style:none;padding:0;margin:8px 0 4px}
+ul.pn ul>li{position:relative;padding:4px 0 4px 16px;color:#d6cdc0}
+ul.pn ul>li:before{content:"–";position:absolute;left:0;top:4px;color:#6d6259}
+ul.pn ul ul>li:before{content:"·"}
+
+b{color:#fff;font-weight:700}
+
+.buff{color:var(--buff);font-weight:700;background:rgba(67,209,127,.10);
+      padding:0 3px;border-radius:3px;border-bottom:1px solid rgba(67,209,127,.35)}
+.nerf{color:var(--nerf);font-weight:700;background:rgba(255,97,97,.10);
+      padding:0 3px;border-radius:3px;border-bottom:1px solid rgba(255,97,97,.35)}
+.old{color:var(--old);text-decoration:line-through;text-decoration-thickness:1px;
+     text-decoration-color:rgba(139,128,121,.9)}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:2px;margin-left:6px;
+     vertical-align:2px;font-weight:700;letter-spacing:.05em}
+.tag.new{background:rgba(200,169,81,.16);color:var(--gold);border:1px solid rgba(200,169,81,.4)}
+.tag.buff{background:rgba(67,209,127,.14);color:var(--buff);border:1px solid rgba(67,209,127,.4)}
+.tag.nerf{background:rgba(255,97,97,.14);color:var(--nerf);border:1px solid rgba(255,97,97,.4)}
+
+table.hl{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0 6px}
+table.hl th,table.hl td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+table.hl th{background:var(--panel2);color:var(--gold);font-weight:700;white-space:nowrap}
+table.hl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+
+footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:2}
+footer a{color:var(--gold-dim)}
+section.changelog{margin:28px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.cl-head{padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:800;color:var(--gold);font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.cl-head b{color:#fff}
+.cl-sub{font-size:12.5px;color:var(--muted);font-weight:400}
+.cl-wrap{overflow-x:auto}
+table.cl-table{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cl-table th,table.cl-table td{padding:9px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.05)}
+table.cl-table th{background:rgba(255,255,255,.02);color:var(--gold);font-weight:700;white-space:nowrap}
+.cl-ver{display:inline-block;font-weight:800;color:var(--gold);font-size:12px;border:1px solid var(--gold-dim);border-radius:3px;padding:0 6px;letter-spacing:.04em}
+.cl-date{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl-tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:2px;margin-right:6px;font-weight:700}
+.cl-tag.new{background:rgba(200,169,81,.16);color:var(--gold);border:1px solid rgba(200,169,81,.4)}
+.cl-tag.fix{background:rgba(120,170,255,.12);color:#8fb6f5;border:1px solid rgba(120,170,255,.35)}
+.cl-tag.base{background:rgba(255,255,255,.06);color:#cfc6b8;border:1px solid rgba(255,255,255,.18)}
+.cl-foot{margin:0;padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+table.mini{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 16px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.mini th{background:var(--panel2);color:var(--gold);white-space:nowrap;font-weight:700}
+table.mini td:first-child{white-space:nowrap;color:#d8cfc2}
+table.mini tr:nth-child(even) td{background:rgba(255,255,255,.012)}
+
+@media print{
+  body{background:#fff;color:#1a1a1a;font-size:12pt}
+  header.hero{background:none;border-bottom:2px solid #c8a951}
+  h1,h2.sec,h3,b{color:#000}
+  h2.sec{color:#7a5c12;border-bottom-color:#c8a951}
+  h3{border-left-color:#c8a951}
+  nav.toc{display:none}
+  .legend{background:#f7f4ee;border-color:#ddd;color:#333}
+  .legend b{color:#7a5c12}
+  ul.pn>li{color:#1a1a1a}
+  ul.pn ul>li{color:#333}
+  table.hl th{background:#f2ede2;color:#5c470f}
+  table.hl td,table.hl th{border-color:#ccc}
+  .buff{color:#0a7d3f;background:none;border-bottom-color:#0a7d3f}
+  .nerf{color:#b30000;background:none;border-bottom-color:#b30000}
+  .old{color:#777}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px 64px}
+  nav.toc{columns:1}
+  h1{font-size:26px}
+  h2.sec{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Path of Exile 2 · Version 1.0.1 (Leaked)</p>
+  <h1>版本 1.0.1 补丁说明
+    <small>Path of Exile 2 — Version 1.0.1 Patch Notes（泄露版）· 中文全译</small>
+  </h1>
+  <p class="meta">
+    原文发布于 2026 年 12 月 16 日 · 原文：<a href="https://pathofexile2.com/community/post/12865" target="_blank" rel="noopener">pathofexile2.com/community/post/12865</a>
+    ｜ 参考：<a href="https://www.poe2wiki.net/wiki/Version_1.0.0c" target="_blank" rel="noopener">官方 Wiki</a> ·
+    <a href="https://poe2db.tw/cn/" target="_blank" rel="noopener">POE2DB</a><br>
+    1.0.0 正式版的完整公告译文见：<a href="https://divercrow7.github.io/poe2-patch-notes-zh/" target="_blank" rel="noopener">poe2-patch-notes-zh</a>
+  </p>
+  <div class="legend">
+    <b>阅读说明｜颜色标注规则</b><br>
+    本文对「技能/物品/天赋的新旧数值对比」做了标色，方便一眼看出本次改动的强弱走向：
+    <div class="row">
+      <span><span class="buff">绿色</span> = 增强（数值上调、效果新增）</span>
+      <span><span class="nerf">红色</span> = 削弱（数值下调、效果移除）</span>
+      <span><span class="old">灰色删除线</span> = 1.0 之前的旧数值</span>
+    </div>
+    仅描述性修正、纯机制重做、Bug 修复不上色。文中数值均以补丁公告原文为准。
+  </div>
+</header>
+
+<section class="changelog" id="changelog">
+  <div class="cl-head">文档更新日志<span class="cl-sub">本日志记录的是<b>这份译文</b>的版本变化</span></div>
+  <div class="cl-wrap">
+  <table class="cl-table">
+    <tr><th>版本</th><th>日期</th><th>内容</th></tr>
+    <tr>
+      <td><span class="cl-ver">v0.1</span></td>
+      <td class="cl-date">2026-12-23</td>
+      <td><span class="cl-tag base">泄露版</span>基于 POE2DB 收录的官方意外提前发布文本，完成 1.0.1 全文初版翻译；并附上 POE2DB 已收录的新物品详情（塑金者、破门者、扎拉迪之怒）。待官方正式发布后以官方版本校对更新。</td>
+    </tr>
+  </table>
+  </div>
+  <p class="cl-foot">当前版本：1.0.1 泄露版初译 · 10 个章节 · 300 条 · 约 8,300 汉字。发现错译或标色错误，欢迎提 Issue / PR。</p>
+</section>
+
+<nav class="toc">
+    <a href="#new-items"><span class="n">01</span>新物品</a>
+    <a href="#conquerors"><span class="n">02</span>征服者联赛改进</a>
+    <a href="#skill-changes"><span class="n">03</span>技能改动</a>
+    <a href="#passive-tree"><span class="n">04</span>天赋树改动</a>
+    <a href="#ascendancy"><span class="n">05</span>升华改动</a>
+    <a href="#unique-items"><span class="n">06</span>传奇物品改动</a>
+    <a href="#item-changes"><span class="n">07</span>物品改动</a>
+    <a href="#atlas-tree"><span class="n">08</span>舆图天赋树改动</a>
+    <a href="#other"><span class="n">09</span>其他改动</a>
+    <a href="#bug-fixes"><span class="n">10</span>Bug 修复</a>
+</nav>
+
+<p class="lead"><span class="tag nerf">泄露版</span> 这份文本来自 POE2DB 收录的官方补丁说明，是官方<b>意外提前发布</b>的版本（原页面标注「released by accident」）。官方预计在 <b>2026 年 12 月 24 日（周四，NZT）</b>正式上线——POE2DB 页面倒计时指向北京时间 12 月 24 日 05:00。官方正式公告发布前内容可能变动，届时本页会以官方版本校对更新。</p>
+
+<h2 id="new-items" class="sec">新物品</h2>
+<ul class="pn">
+<li>新辅助宝石：<b>毒性残留</b>（Toxic Residue）。</li>
+<li>新辅助宝石：<b>散射碎片</b>（Scattered Fragments）。</li>
+<li>启用传奇锤<b>塑金者</b>（Goldshaper）的掉落。</li>
+<li>启用传奇弩<b>破门者</b>（Gatecrasher）的掉落。</li>
+<li>启用传奇护符<b>扎拉迪之怒</b>（Zalatl's Ire）的掉落。</li>
+</ul>
+
+<h3 id="item-details">新物品详解</h3>
+<p class="lead" style="font-size:13.5px;color:#9c9186">以下为 POE2DB 当前已收录的数值与说明（2026-12-23 抓取）；其余新物品在 POE2DB 与官方 Wiki 上暂未收录数据，已单独列出。</p>
+<ul class="pn">
+<li><b>塑金者</b>（Goldshaper）<span class="tag new">传奇 · 锤</span><br>
+基底：施工锤（Construct Hammer）· 瓦尔单手锤 · 品质 +20%<br>
+物理伤害 37-45｜暴击率 5%｜每秒攻击 1.3 次｜武器范围 1.3｜需求等级 36、65 力量<br>
+词缀：<b>猛击技能有 25% 几率生成崎岖之地（Jagged Ground）</b>。<br>
+<span style="color:#9c9186">「想洗劫金库的小偷们排成一列，满身滴着金水，胸前还别着卡玛萨的徽记。」</span></li>
+<li><b>破门者</b>（Gatecrasher）<span class="tag new">传奇 · 弩</span><br>
+基底：坚固战弩（Sturdy Crossbow）· 艾兹麦战弩 · 品质 +20%<br>
+物理伤害 11-25｜暴击率 5%｜每秒攻击 1.45 次｜装填 0.75 秒｜需求等级 10、13 力量、13 敏捷<br>
+<b>符文锻造</b>（Verisium 360＋沃拉娜之镰冠 1）：符文锻造坚固战弩——物理伤害 4.5-40.65、闪电伤害 25.5-230.35、暴击率 5%、每秒攻击 1.5 次、装填 0.75 秒、需求等级 38、39 力量、39 敏捷；词缀为「该武器 85% 基础伤害转化为闪电伤害」＋「额外最大闪电伤害 +67」。<br>
+<span style="color:#9c9186">「外交是一门文明的艺术，」盖乌斯喊道。他的永恒军团举起武器，瞄准城门，「但对野蛮人，我们绝不仁慈！」</span></li>
+<li><b>扎拉迪之怒</b>（Zalatl's Ire）<span class="tag new">传奇 · 护符</span><br>
+传奇护符（Talisman）。POE2DB 当前页面未列出任何属性或词缀；中文站译名为「扎拉迪之怒」（1.0.0 译作「扎拉特尔的愤怒」）。<br>
+<span style="color:#9c9186">「那具躯体躺在桌上抽泣，乞求宽恕。它的皮肤被剥开，双眼被挖去，骨骼被碾碎。扎拉迪又注射了一剂，那具被彻底重铸的生物发出无拘的狂暴咆哮，血管中奔涌着腐化。」</span></li>
+</ul>
+
+<p class="lead" style="font-size:13.5px;color:#9c9186"><b>暂未收录详情的新物品</b>（POE2DB / 官方 Wiki 均无数据，待正式上线后补）：毒性残留（Toxic Residue）、散射碎片（Scattered Fragments）、蝙蝠神像（Bat Idol）、富集赤红护身符（Enriched Crimson Amulet）、富集血石护身符（Enriched Bloodstone Amulet）、桑瓜尔之精华（Essence of the Sanguar）、血缚精华（Bloodbound Essence）。</p>
+
+<h2 id="conquerors" class="sec">征服者联赛改进</h2>
+<ul class="pn">
+<li>新增<b>蝙蝠神像</b>（Bat Idol），作为「狩猎场」的新奖励。</li>
+<li>新增两条护身符：
+  <ul>
+  <li>新护身符：<b>富集赤红护身符</b>（Enriched Crimson Amulet）。</li>
+  <li>新护身符：<b>富集血石护身符</b>（Enriched Bloodstone Amulet）。</li>
+  </ul>
+</li>
+<li>新增若干桑瓜尔主题的怪物词缀。</li>
+<li>为「埃尔德拉之血瓶」（Bloodvial of Eldra）新增了盾牌、法器与圆盾的词缀。</li>
+<li>赤红荒野（Crimson Wildwood）进行了视觉重做，现在栖息着桑瓜尔怪物。</li>
+<li>桑瓜尔流亡者（Sanguar Rogue Exiles）现在在外观上与普通流亡者明显区分。</li>
+<li>桑瓜尔流亡者生成时现在会带有桑瓜尔怪物词缀。</li>
+<li>桑瓜尔精华进行了一系列改进：
+  <ul>
+  <li>视觉效果重做。</li>
+  <li>这些精华召唤出的怪物现在更强，但奖励也更丰厚。</li>
+  <li>新增 2 种桑瓜尔专属精华：
+    <ul>
+    <li>新精华：<b>桑瓜尔之精华</b>（Essence of the Sanguar）。</li>
+    <li>新精华：<b>血缚精华</b>（Bloodbound Essence）。</li>
+    </ul>
+  </li>
+  </ul>
+</li>
+<li>桑瓜尔召唤法阵的视觉效果得到改进。</li>
+<li>由桑瓜尔召唤法阵召唤的首领，现在生成时会带有桑瓜尔怪物词缀。</li>
+<li>对<b>塞维拉，西拉斯的君主</b>（Sevira, Sovereign of Silas）战斗做了多项调整：
+  <ul>
+  <li>她现在会掉落正确品质与数量的战利品（与其他顶点首领战的数量一致）。</li>
+  <li>她现在拥有 <span class="nerf">50% 更多生命</span>（与其他顶点首领战一致）。</li>
+  <li>她的若干技能现在会施加<b>腐化之血</b>。</li>
+  <li>她可连发的近战攻击伤害<span class="buff">已降低</span>，其他技能的伤害则<span class="nerf">已提高</span>。</li>
+  <li>玩家现在拥有<span class="buff">无限复活</span>次数，且战斗中<span class="nerf">不能再暂停</span>（与其他顶点首领战的行为一致）。</li>
+  </ul>
+</li>
+<li>提供「你获得的神殿增益变为吸血神殿增益」的头盔词缀，其吸血神殿增益已获调整，以更好地匹配它所替换的词缀强度。例如「寻觅神殿」与「启迪神殿」现在被替换为罗米拉之魂神殿（噬魂）。</li>
+<li>新增 2 个吸血神殿：
+  <ul>
+  <li>罗米拉之群涌神殿（Romira's Swarming Shrine）。</li>
+  <li>罗米拉之收割神殿（Romira's Reaping Shrine）。</li>
+  </ul>
+</li>
+<li>吸血神殿也获得了通用的视觉特效改进。</li>
+<li>在终局地图上可占领的城堡中，王座现在会显示小地图图标。</li>
+<li>在征服者联赛中，使用指挥官跑图时所需与消耗的力量<span class="buff">已减少</span>。</li>
+<li>哥布林鼓手单位的移动速度<span class="buff">已降低</span>。</li>
+<li>翡翠女矛手现在会从远处进行攻击。</li>
+<li>因无法运行队列中的下一张地图（例如部队不足）而停止跑图的指挥官，若变得能够继续，现在会自动开始运行下一张地图。</li>
+<li>征服者联赛中的督军现在只能在 <span class="nerf">T15+</span> 地图中被呼唤（Beckon）。</li>
+<li>部队全灭时，现在会出现一个「重试征服者战斗」按钮，点击后会让您带着全部部队回到战斗开始；此前玩家需要在检查点重生才能做到这一点，此按钮是为了让这一行为更清晰。</li>
+<li>修复了「锻造大师」挑战物品没有随桑瓜尔树脂、桑瓜尔线或桑瓜尔油更新的问题。</li>
+<li>修复了某些联赛在终局地图上可占领城堡少于 100 座的 Bug。</li>
+<li>修复了拉斯迈尔城堡（Rathmire Castle）所需部队战力或地图阶级未正确缩放的问题。</li>
+</ul>
+
+<h2 id="skill-changes" class="sec">技能改动</h2>
+<ul class="pn">
+<li>多种弩类技能的魔力消耗已降低：
+  <ul>
+  <li>破片弹（Fragmentation Rounds）降低约 <span class="buff">10%</span>。</li>
+  <li>冰碎片（Ice Shards）降低约 <span class="buff">33%</span>。</li>
+  <li>速射（Rapid Shot）降低约 <span class="buff">50%</span>。</li>
+  <li>电流弹（Galvanic Rounds）降低约 <span class="buff">62%</span>。</li>
+  <li>穿甲弹（Armour Piercing Rounds）降低约 <span class="buff">59%</span>。</li>
+  <li>电震碎片（Shockburst Shards）降低约 <span class="buff">20%</span>。</li>
+  </ul>
+</li>
+<li>弩类弹药技能图标新增了视觉指示器，用来显示被动装填进度。</li>
+<li>流线弹（Streamlined Rounds）辅助不再有魔力消耗倍率（原为 <span class="old">120%</span>）。</li>
+<li>产生熔岩裂隙的技能，其余震现在造成 <span class="buff">40% 更少伤害</span>（原 <span class="old">70% 更少伤害</span>）。</li>
+<li>旋风斩（Cyclone）的最短吟唱时间以及技能结束后可再次行动前的间隔被<span class="buff">大幅缩短</span>。</li>
+<li>先祖强化（Ancestrally Boosted）技能现在生成灵体的行为与回响打击（Echoing Strikes）一致，减少了灵体生成在打不到任何目标的位置的情况。</li>
+<li>瘟疫之捷（Herald of Plague）现在会将你击杀敌人身上的中毒传播给宝石等级 8-20 时的 <span class="buff">3-5</span> 个敌人（原 <span class="old">1</span> 个）。</li>
+<li>传染（Contagion）现在会将中毒传播给宝石等级 1-20 时的 <span class="buff">3-5</span> 个敌人（原 <span class="old">1</span> 个）。</li>
+<li>一次投掷多个陷阱现在只消耗<span class="buff">一次冷却</span>，而不再每投一个陷阱消耗一次冷却。陷阱现在会像多重投射物那样呈弧形投出，而不是聚在一起，落点之间的最小距离更大。这些改动旨在让陷阱流派更有效地提升清图速度，同时不会让多陷阱成为压倒性的单体伤害提升。<b>织者陷阱</b>（Weaver's Trap）不受此改动影响——它仍会消耗每个陷阱技能的冷却，陷阱仍会聚在一起投出。</li>
+<li>活跃陷阱的基础上限现在为 <span class="buff">7</span> 个（原 <span class="old">5</span> 个）。</li>
+<li>已重新武装的陷阱现在一旦被触发就会立即爆炸，而不再在与其他陷阱同时触发时遵循陷阱顺序行为。渗透者的伊扎罗的原型技能导致的重新武装不在此改动范围内。</li>
+<li>震荡陷阱（Concussive Trap）现在会在命中被点燃的目标时发射爆炸投射物，而非锥形余烬；爆炸时造成与之前行为相同的伤害并留下相同的点燃地面，且该爆炸也会在被点燃目标的位置发生。</li>
+<li>应急方案（Contingency Plan）现在提供 <span class="buff">+2</span> 个投掷陷阱（原 <span class="old">+1</span> 个）。</li>
+<li>多重陷阱辅助（Multitrap Support）现在提供 <span class="buff">+2</span> 个投掷陷阱（原 <span class="old">+1</span> 个），以及 <span class="buff">20% 更少伤害</span>（原 <span class="old">30%</span>）；它还提供 <span class="nerf">-1</span> 冷却次数，这可能导致被辅助的技能在没有可用冷却时无法使用。</li>
+<li>集束陷阱（Cluster Trap）的炸弹投射物现在可以<span class="buff">立即引爆</span>，无需再等待一段短暂时间后才能引爆。</li>
+<li>冰霜陷阱（Freezing Trap）现在每多抽取一层穿刺，就会额外生成一个冰碎片。</li>
+<li>火焰陷阱（Fire Trap）现在在宝石等级 5-20 时造成 <span class="buff">160%-449%</span> 攻击伤害（原 <span class="old">158%-398%</span>）。</li>
+<li>剧毒陷阱（Poison Trap）的气体爆炸现在施加 <span class="buff">100% 更多易燃幅度</span>。</li>
+<li>引爆（Detonate）现在会触发目标位置大范围内的陷阱，而不再触发你的所有陷阱。它现在也是法术。</li>
+<li>眼镜蛇鞭笞（Cobra Lash）不再在命中时移除普通中毒或施加坏死毒性；改为将命中到的第一个中毒目标身上的普通中毒传播给随后命中的目标。它现在会在命中中毒目标时获得连锁，而不是从潜行中使用时获得，并且如果已经命中过中毒敌人，连锁时会优先选择未中毒的敌人。</li>
+<li>刀锋漩涡（Blade Vortex）吟唱时的移动速度惩罚现在为 <span class="buff">35%</span>（原 <span class="old">70%</span>）。</li>
+<li>刀锋漩涡的刀刃现在在所有等级下都能多承受一次命中才消散，且对普通和魔法敌人消散速度<span class="buff">慢 85%</span>（原 <span class="old">慢 65%</span>），这意味着面对较弱敌人时刀刃能承受的命中次数超过之前的两倍。</li>
+<li>暗影抽取（Shadow Extraction）的背刺现在在宝石等级 7-20 时造成 <span class="buff">197%-374%</span> 攻击伤害（原 <span class="old">147%-281%</span>）。</li>
+<li>埋葬之刃（Buried Blades）的默认上限现在为 <span class="buff">12</span>（原 <span class="old">10</span>）。</li>
+<li>威吓的震荡波（Intimidates Shockwaves）现在拥有 <span class="buff">100% 更多晕眩累积</span>（原 <span class="old">70%</span>），且震荡波数量现在随等级成长，20 级时为 <span class="buff">7</span> 个（原所有等级均为 <span class="old">5</span> 个）。</li>
+<li>旋风斩现在在所有等级下造成约 <span class="buff">28% 更多基础伤害</span>。</li>
+<li>斩世（Worldcutter）现在在所有等级下造成 <span class="buff">15% 更多伤害</span>，且由鲜血强化（Blood Enhanced）生成的血池在所有等级下造成 <span class="buff">40% 更多伤害</span>。</li>
+<li>剑斩（Sword Slash）生成的沙盘伤害效力缩放已提高：1 级伤害不变，20 级时达到 <span class="buff">91%</span> 伤害效力（原 <span class="old">78%</span>）。</li>
+<li>活体炸弹（Living Bomb）的品质现在提供 <span class="buff">30% 更多点燃幅度</span>（原为 <span class="old">20% 更多易燃幅度</span>）。</li>
+</ul>
+
+<h2 id="passive-tree" class="sec">天赋树改动</h2>
+<ul class="pn">
+<li>在女巫/女术士区域，大多数提供易燃幅度的天赋现在也会提供提高的火焰伤害或点燃幅度。</li>
+<li>火焰/冰霜/闪电之息天赋群现在除了穿透外，也会提供对应元素的提高伤害。</li>
+<li>在女巫/女术士区域起始点附近新增天赋群，其显著天赋「<b>无尽咒语</b>」（Infinite Incantation）提供：每有一道近期被回响的法术，施法速度提高 6%，最高 30%。</li>
+<li>在女巫/女术士天赋树区域外缘新增天赋群，其显著天赋「<b>元素和谐</b>」（Harmony of Elements）提供：+1% 所有最大元素抗性、25% 提高曝露效果。</li>
+<li>显著天赋「<b>强力咒语</b>」（Potent Incantation）不再有 5% 降低施法速度，且现在提供 <span class="buff">25% 提高法术伤害</span>（原 <span class="old">30%</span>）。它现在还额外提供：当你处于低魔力时，法术的魔力消耗效率提高 25%。</li>
+<li>连接「永恒灌注」的珠宝插槽现在也连接到「强化灌注」。</li>
+<li>显著天赋「<b>适应之肤</b>」（Adaptive Skin）现在提供：你近期被击中的每种元素伤害类型，其最大抗性 <span class="buff">+2%</span>（原 <span class="old">+1%</span>）。</li>
+<li>显著天赋「<b>燃尽</b>」（Burnout）现在额外拥有：<span class="buff">+1 所有火焰技能等级</span>。</li>
+<li>显著天赋「<b>纵火者</b>」（Firestarter）现在提供：被你点燃的敌人火焰抗性 <span class="buff">-15%</span>（原 <span class="old">-5%</span>）。</li>
+<li>显著天赋「<b>踏焰者</b>」（Flamewalker）现在额外拥有：移动中使用火焰技能时的移动速度惩罚降低 5%。</li>
+<li>显著天赋「<b>踏霜者</b>」（Frostwalker）现在额外拥有：移动中使用冰霜技能时的移动速度惩罚降低 5%。</li>
+<li>显著天赋「<b>踏雷者</b>」（Stormwalker）现在额外拥有：移动中使用闪电技能时的移动速度惩罚降低 5%。</li>
+<li>新增显著天赋「<b>爆炸专家</b>」（Explosives Expert），提供：陷阱的暴击伤害加成提高 40%、陷阱引爆时间降低 15%。</li>
+<li>显著天赋「<b>普洛斯彼罗的契约</b>」（Prospero's Pact）已从主陷阱天赋群中移出，并由「爆炸专家」替换，以便在主陷阱天赋群中提供一条与潜行无关的路线。「普洛斯彼罗的契约」现在位于「寻喉者」（Throatseeker）旁边。</li>
+<li>「爆炸专家」前面的小天赋现在提供：陷阱引爆时间降低 10%（原为陷阱冷却回复速度）。</li>
+</ul>
+
+<h2 id="ascendancy" class="sec">升华改动</h2>
+
+<h3 id="asc-assassin">刺客（Assassin）</h3>
+<ul class="pn">
+<li>改进了普洛斯彼罗钱币（Prospero's Coin）上的多种词缀。这些改动不影响现有物品：</li>
+</ul>
+<ul class="pn">
+<li><b>近点射击</b>（Point Blank）：近距离现在提供 <span class="buff">9-10%</span> 更多伤害（原 <span class="old">7-10%</span>）。</li>
+<li><b>远射</b>（Far Shot）：远距离现在提供 <span class="buff">9-10%</span> 更多伤害（原 <span class="old">7-10%</span>）。</li>
+<li><b>武器精通：轰炸</b>：连锁几率 <span class="buff">40-50%</span>（原 <span class="old">30-40%</span>）。</li>
+<li><b>武器精通：轰炸</b>：重复几率 <span class="buff">15-20%</span>（原 <span class="old">10-15%</span>）。</li>
+<li><b>武器精通：恶意</b>：伏击击中施加的腐化之血现在等于所造成伤害的 <span class="buff">20-30%</span>（原 <span class="old">15-25%</span>）。</li>
+<li><b>武器精通：周全</b>：灵提高 <span class="buff">8-12%</span>（原 <span class="old">8%</span>）。</li>
+<li><b>武器精通：精准</b>：点燃持续时间 <span class="buff">18-20% 更多</span>（原 <span class="old">15-20%</span>）。</li>
+<li><b>以优雅引领我</b>（Lead me Through Grace）：灵提高 <span class="buff">12-15%</span>（原 <span class="old">10-15%</span>）。</li>
+<li><b>潜伏阴影</b>（Lurk in the Shadows）：最大黑暗 <span class="buff">5-7</span>（原 <span class="old">4-5</span>）。</li>
+<li><b>虚空之握</b>（Grasp of the Void）：冷却回复速度提高 <span class="buff">25-30%</span>（原 <span class="old">20-30%</span>）。</li>
+<li><b>武器精通：周全</b>：基础格挡几率 <span class="buff">13-15%</span>（原 <span class="old">8-10%</span>）。</li>
+<li><b>无尽弹药</b>（Endless Munitions）：额外发射一枚投射物的超越几率 <span class="buff">50%</span>（原 <span class="old">40-50%</span>）。</li>
+<li><b>精准点名</b>（Called Shots）：印记效果提高 <span class="buff">35-40%</span>（原 <span class="old">25-30%</span>）。</li>
+<li><b>惊险追逐</b>（Thrilling Chase）：狂怒球效果翻倍的几率 <span class="buff">20-25%</span>（原 <span class="old">15-20%</span>）。</li>
+<li><b>可持续做法</b>（Sustainable Practices）：闪避值同时提供元素伤害减免的比例 <span class="buff">25-30%</span>（原 <span class="old">15-20%</span>）。</li>
+<li><b>无情追击</b>（Relentless Pursuit）：你身上减速效果降低 <span class="buff">35-50%</span>（原 <span class="old">25-40%</span>）。</li>
+<li><b>奔跑突击</b>（Running Assault）：移动时移动速度惩罚降低 <span class="buff">15-20%</span>（原 <span class="old">10-15%</span>）。</li>
+<li><b>异变血肉</b>（Altered Flesh）：受到的物理伤害转化为火焰伤害的比例 <span class="buff">8-10%</span>（原 <span class="old">6-10%</span>）。</li>
+<li><b>撕裂血肉</b>（Sunder the Flesh）：法术基础暴击率 <span class="buff">+2.5-3.5%</span>（原 <span class="old">+1.5-3%</span>）。</li>
+<li><b>活力虹吸</b>（Vitality Siphon）：法术伤害生命汲取 <span class="buff">7-8%</span>（原 <span class="old">5-7.5%</span>）。</li>
+<li><b>血术</b>（Sanguimancy）：魔力消耗转化为生命消耗的比例 <span class="buff">50%</span>（原 <span class="old">30-50%</span>）。</li>
+<li><b>血肉低语</b>（Whispers of the Flesh）：受诅咒敌人的生命回复降低 <span class="buff">100%</span>（原 <span class="old">50-100%</span>）。</li>
+<li><b>抓握伤口</b>（Grasping Wounds）：来自击中的生命损失被防止并在 4 秒内扣除的比例 <span class="buff">10-12%</span>（原 <span class="old">6-10%</span>）。</li>
+<li><b>赤红之力</b>（Crimson Power）：最大生命等于已装备胸甲能量护盾的 <span class="buff">30-40%</span>（原 <span class="old">15-30%</span>）。</li>
+<li><b>血之潮汐</b>（Sanguine Tides）：生命汲取提高 <span class="buff">50-66%</span>（原 <span class="old">50%</span>）。</li>
+<li><b>撕裂灵魂</b>（Rupture the Soul）：受诅咒敌人爆炸的几率 <span class="buff">10%</span>（原 <span class="old">6%</span>）。</li>
+<li><b>力量代价</b>（Price of Power）：若你消耗暴击球则法术伤害 <span class="buff">15-20% 更多</span>（原 <span class="old">10-15%</span>）。</li>
+<li><b>无魂之形</b>（Soulless Form）：每秒回复相当于最大生命 0.5% 的魔力（原 <span class="old">0.33%</span>）。</li>
+<li><b>内在和谐</b>（Harmony Within）：伤害先从魔力扣除再扣除生命的比例 <span class="buff">30-40%</span>（原 <span class="old">15-30%</span>）。</li>
+<li><b>无名心木</b>（Unnamed Heartwood）：图腾魔力消耗效率 <span class="buff">80-100%</span>（原 <span class="old">50-100%</span>）。</li>
+<li><b>狂怒源泉</b>（Furious Wellspring）：最大怒气 <span class="buff">8-10</span>（原 <span class="old">6-10</span>）。</li>
+<li><b>神圣流动</b>（Sacred Flow）：每个空护符栏位提供的灵 <span class="buff">15-20</span>（原 <span class="old">12-18</span>）。</li>
+<li><b>四季轮转</b>（Turning of the Seasons）：获得相当于伤害 <span class="buff">15-18%</span> 的随机元素额外伤害（原 <span class="old">10-15%</span>）。</li>
+<li><b>意志之力</b>（Force of Will）：每 10% 已损失魔力使奥术涌动效果提高 <span class="buff">12-15%</span>（原 <span class="old">8-10%</span>）。</li>
+<li><b>折射灌注</b>（Refracted Infusion）：获得额外灌注的几率 <span class="buff">50%</span>（原 <span class="old">30-50%</span>）。</li>
+<li><b>再次打击</b>（Strike Twice）：感电幅度提高 <span class="buff">40-50%</span>（原 <span class="old">30-40%</span>）。</li>
+<li><b>大雪</b>（Heavy Snows）：冰缓幅度提高 <span class="buff">40-50%</span>（原 <span class="old">30-40%</span>）。</li>
+<li><b>凯拉里的诅咒</b>（Kelari's Malediction）：致盲效果提高 <span class="buff">50-60%</span>（原 <span class="old">30-50%</span>）。</li>
+<li><b>凯拉里的裁决</b>（Kelari's Judgement）：召唤物的晕眩累积提高 <span class="buff">80-100%</span>（原 <span class="old">50-100%</span>）。</li>
+<li><b>第四教义</b>（The Fourth Teaching）：处于低能量护盾时能量护盾回复 <span class="buff">18-20% 更多</span>（原 <span class="old">14-20%</span>）。</li>
+<li><b>神圣仪式</b>（Sacred Rituals）：你当前能量护盾的 <span class="buff">20-25%</span> 加到护甲上（原 <span class="old">15-20%</span>）。</li>
+<li><b>瓦拉什塔的直觉</b>（Varashta's Intuition）：元素伤害先从魔力扣除再扣除生命的比例 <span class="buff">50%</span>（原 <span class="old">30-50%</span>）。</li>
+<li><b>精准</b>（Precision）：命中值的 <span class="buff">10-12%</span> 转化为物理伤害（原 <span class="old">8-11%</span>）。</li>
+<li><b>混沌之丝</b>（Threads of Chaos）：敌人身上每有一种元素异常，伤害提高 <span class="buff">15-20%</span>（原 <span class="old">10-15%</span>）。</li>
+<li><b>闯入裂隙</b>（Into the Breach）：获得额外残迹的几率 <span class="buff">20-30%</span>（原 <span class="old">15-25%</span>）。</li>
+<li><b>清醒梦境</b>（Lucid Dreaming）：残迹效果提高 <span class="buff">30-35%</span>（原 <span class="old">25-35%</span>）。</li>
+<li><b>查尤拉的赠礼</b>（Chayula's Gift）：受到的物理伤害转化为混沌伤害的比例 <span class="buff">8-10%</span>（原 <span class="old">5-10%</span>）。</li>
+<li><b>梦者先驱</b>（Herald of the Dreamer）：先驱技能伤害提高 <span class="buff">60-70%</span>（原 <span class="old">40-60%</span>）。</li>
+<li><b>火焰守护者</b>（Keeper of the Flame）：伙伴伤害提高 <span class="buff">50-60%</span>（原 <span class="old">40-60%</span>）。</li>
+<li><b>虚空之握</b>（Grasp of the Void）：暗影（Shades）伤害提高 <span class="buff">50-60%</span>（原 <span class="old">40-60%</span>）。</li>
+<li><b>石拳之道</b>（Way of the Stonefist）：徒手伤害提高 <span class="buff">60-70%</span>（原 <span class="old">40-60%</span>）。</li>
+<li><b>空无之形</b>（Hollow Form）：获得额外暴击球的几率 <span class="buff">20-25%</span>（原 <span class="old">15-25%</span>）。</li>
+<li><b>“我是雷霆……”</b>：获得相当于伤害 <span class="buff">12-15%</span> 的闪电额外伤害（原 <span class="old">5-10%</span>）。</li>
+<li><b>“我是暴风雪……”</b>：获得相当于伤害 <span class="buff">12-15%</span> 的冰霜额外伤害（原 <span class="old">5-10%</span>）。</li>
+<li><b>解放化身</b>（Unbound Avatar）：元素伤害提高 <span class="buff">40-45%</span>（原 <span class="old">20-30%</span>）。</li>
+<li><b>“……并护我免于伤害”</b>：获得相当于闪避 <span class="buff">16-20%</span> 的额外护甲（原 <span class="old">12-18%</span>）。</li>
+<li><b>灵魂永恒泉涌</b>（The Soul Springs Eternal）：元技能保留效率 <span class="buff">30-40%</span>（原 <span class="old">20-30%</span>）。</li>
+<li><b>元素显化</b>（Elemental Expression）：力量/敏捷/智力提高 <span class="buff">10-12%</span>（原 <span class="old">7-10%</span>）。</li>
+<li><b>石肤</b>（Stone Skin）：来自已装备胸甲的护甲 <span class="buff">20-24% 更多</span>（原 <span class="old">16-24%</span>）。</li>
+<li><b>神秘血统</b>（Mysterious Lineage）：最大生命提高 <span class="buff">10-12%</span>（原 <span class="old">4-6%</span>）。</li>
+<li><b>粉碎冲击</b>（Crushing Impacts）：对被晕眩敌人的伤害 <span class="buff">10-12% 更多</span>（原 <span class="old">8-10%</span>）。</li>
+<li><b>裂山者</b>（Mountain Splitter）：余震范围效果 <span class="buff">20-25%</span>（原 <span class="old">15-25%</span>）。</li>
+<li><b>破地者</b>（Earthbreaker）：余震的超越几率 <span class="buff">15-18%</span>（原 <span class="old">10-15%</span>）。</li>
+<li><b>铁砧之重</b>（Anvil's Weight）：击破的护甲提高 <span class="buff">50-60%</span>（原 <span class="old">30-40%</span>）。</li>
+<li><b>木墙</b>（Wooden Wall）：图腾生命先于你承受的伤害比例 <span class="buff">10-14%</span>（原 <span class="old">8-12%</span>）。</li>
+<li><b>翡翠传承</b>（Jade Heritage）：物理伤害减免 <span class="buff">5%</span>（原 <span class="old">2-4%</span>）。</li>
+<li><b>唤战者之吼</b>（Warcaller's Bellow）：造成等于尸体生命 <span class="buff">10-12%</span> 的物理伤害（原 <span class="old">5-8%</span>）。</li>
+<li><b>具现武器</b>（Manifest Weapon）：伙伴在你周围领域内时伤害提高 <span class="buff">40-50%</span>（原 <span class="old">30-50%</span>）。</li>
+<li><b>巨躯形态</b>（Hulking Form）现在提供「巨躯形态」：最大生命提高 7%、获得相当于伤害 10% 的额外物理伤害、攻击范围效果提高 10%，且不叠加。旧版本存在技术问题，必须替换。现有物品会自动更新。</li>
+<li>由灵魂收集者（Soul Collector）升华天赋的连杀（Killstreak）进度提供的、意外的隐藏伤害与移动速度加成已被移除。为了部分补偿，新增了新的连杀里程碑，并调整了其他里程碑：
+  <ul>
+  <li>新里程碑 150：伤害提高 30%。</li>
+  <li>里程碑 200 现在提供：你周围领域内的敌人被缠魂 4 秒（原为里程碑 150，且原效果为「你周围领域内的敌人被缠魂」）。</li>
+  <li>里程碑 350 现在提供：击杀时威吓你周围领域内的敌人（原为里程碑 400）。</li>
+  <li>新里程碑 450：移动速度提高 10%。</li>
+  </ul>
+</li>
+<li>你的连杀里程碑现在按实例保存。例如，你达到 250 击杀的连杀里程碑后离开区域，再进入同一区域的同一实例，仍会保留 250 连杀。</li>
+<li>由第一滴血（First Blood）升华天赋授予的鲜血追猎者技能，若你的死亡之触目标被其他人击杀，现在也会触发死亡匕首。</li>
+<li>所有死神之触（Reaper's Touch）层数来源现在持续 <span class="buff">15 秒</span>（原 <span class="old">10 秒</span>），并在获得更多死神之触时刷新。</li>
+</ul>
+
+<h3 id="asc-infernalist">炼狱师（Infernalist）</h3>
+<ul class="pn">
+<li>改进了 K'Tash 的封臣（Vassal of K'Tash）升华天赋召唤的恶魔法师（Demon Magus）的行为。它现在可以在移动时施放符合条件的法术（并会边跟随玩家边施放），且不应再卡在无法对远处敌人使用某些技能的状态。</li>
+</ul>
+
+<h3 id="asc-infiltrator">渗透者（Infiltrator）</h3>
+<ul class="pn">
+<li><b>目标：卡迪根的熔炉</b>（Target: Cadigan's Forge）现在只移除所选技能的基础保留，而不再让镶嵌的辅助宝石提供的所有额外保留也被忽略。</li>
+<li>伊扎罗的原型（Izaro's Prototype）技能不再与其他方式触发的陷阱共享引爆顺序。</li>
+</ul>
+
+<h3 id="asc-knight">骑士（Knight）</h3>
+<ul class="pn">
+<li>侍从（Squire）的行为获得了多项改进：现在应能更聪明地使用技能，更少退化到普通攻击、招架和其他固有技能。</li>
+<li>更新了解放者战车（Liberator's Chariot）的技能描述，移除了使用技能时推开敌人的错误描述。</li>
+</ul>
+
+<h3 id="asc-oracle">神谕者（Oracle）</h3>
+<ul class="pn">
+<li>「<b>交织现实</b>」（Entwined Realities）升华天赋现在允许在已分配核心天赋的<b>超大</b>半径内分配天赋（原为<span class="old">中</span>半径）。这使其半径接近 1.0 之前的水平，但仍略小。</li>
+</ul>
+
+<h3 id="asc-ritualist">仪祭师（Ritualist）</h3>
+<ul class="pn">
+<li>由效忠君王（Devotion to the King）升华天赋授予的女王巡游（Queen's Procession）技能现在基于你的武器造成伤害（原为徒手伤害），命中时以 <span class="buff">200% 更多幅度</span>施加 2 层穿刺，自身命中会对玩家造成 <span class="buff">300% 更多晕眩累积</span>，半径 <span class="buff">3.5 米</span>（原 <span class="old">3 米</span>）。</li>
+</ul>
+
+<h3 id="asc-stormweaver">风暴编织者（Stormweaver）</h3>
+<ul class="pn">
+<li>风暴塑造者（Shaper of Storms）与寒冬塑造者（Shaper of Winter）升华天赋已合并为一个名为「风暴塑造者」的节点，并连接到「大雪」与「再次打击」。已选择其中任一升华天赋的风暴编织者需要重新分配一点或更多升华点数。</li>
+</ul>
+
+<h2 id="unique-items" class="sec">传奇物品改动</h2>
+<ul class="pn">
+<li>为以下传奇武器新增了维里西姆升级（Verisium Upgrades）：
+  <ul>
+  <li>红嘴（Redbeak）。</li>
+  <li>蓝舌（Bluetongue）。</li>
+  <li>绿牙（Greentusk）。</li>
+  <li>交汇之刃（Edge of Confluence）。</li>
+  <li>冬之噬（Winter's Bite）。</li>
+  <li>塞斯克的勺子（Seske's Spoon）。</li>
+  <li>蝰蛇誓约（Viper's Pledge）。</li>
+  <li>先祖弩炮（Ancestral Arbalest）。</li>
+  </ul>
+</li>
+<li>传奇胸甲务实主义（Pragmatism）的符文锻造升级现在使用等级 65 的基底类型。</li>
+<li>为传奇手套囚笼猛犸（Caged Mammoth）新增了石拳之道词缀。</li>
+<li>传奇胸甲铁握（Irongrasp）的符文锻造升级的护盾值提高 <span class="buff">40%</span>。</li>
+<li>传奇匕首冬之噬现在对每个敌人只能保证触发一次冻结。</li>
+<li>传奇胸甲幽暗形态（Gloomform）授予的暗影幻象技能，在冲刺时被击中触发爆炸现在有 <span class="nerf">1 秒冷却</span>。该行为原本不打算由自伤触发，但本次改动允许保留该行为而非完全移除。</li>
+</ul>
+
+<h2 id="item-changes" class="sec">物品改动</h2>
+<ul class="pn">
+<li>许多表现不佳的进攻型首饰词缀数值已获增强。现有物品可使用神圣石更新：
+  <ul>
+  <li>戒指上的「灼热」词缀：火焰伤害提高 <span class="buff">12-14%</span>（原 <span class="old">8-12%</span>）。</li>
+  <li>戒指上的「炽热」词缀：火焰伤害提高 <span class="buff">15-18%</span>（原 <span class="old">13-17%</span>）。</li>
+  <li>戒指上的「起泡」词缀：火焰伤害提高 <span class="buff">19-23%</span>（原 <span class="old">18-22%</span>）。</li>
+  <li>戒指上的「灼烧」词缀：火焰伤害提高 <span class="buff">24-28%</span>（原 <span class="old">23-28%</span>）。</li>
+  <li>戒指上的「苦涩」词缀：冰霜伤害提高 <span class="buff">12-14%</span>（原 <span class="old">8-12%</span>）。</li>
+  <li>戒指上的「刺骨」词缀：冰霜伤害提高 <span class="buff">15-18%</span>（原 <span class="old">13-17%</span>）。</li>
+  <li>戒指上的「高山」词缀：冰霜伤害提高 <span class="buff">19-23%</span>（原 <span class="old">18-22%</span>）。</li>
+  <li>戒指上的「积雪」词缀：冰霜伤害提高 <span class="buff">24-28%</span>（原 <span class="old">23-28%</span>）。</li>
+  <li>戒指上的「带电」词缀：闪电伤害提高 <span class="buff">12-14%</span>（原 <span class="old">8-12%</span>）。</li>
+  <li>戒指上的「嘶鸣」词缀：闪电伤害提高 <span class="buff">15-18%</span>（原 <span class="old">13-17%</span>）。</li>
+  <li>戒指上的「迸电」词缀：闪电伤害提高 <span class="buff">19-23%</span>（原 <span class="old">18-22%</span>）。</li>
+  <li>戒指上的「流电」词缀：闪电伤害提高 <span class="buff">24-28%</span>（原 <span class="old">23-28%</span>）。</li>
+  <li>戒指上的「不洁」词缀：混沌伤害提高 <span class="buff">12-14%</span>（原 <span class="old">8-12%</span>）。</li>
+  <li>戒指上的「腐蚀」词缀：混沌伤害提高 <span class="buff">15-18%</span>（原 <span class="old">13-17%</span>）。</li>
+  <li>戒指上的「浑浊」词缀：混沌伤害提高 <span class="buff">19-23%</span>（原 <span class="old">18-22%</span>）。</li>
+  <li>戒指上的「昏暗」词缀：混沌伤害提高 <span class="buff">24-28%</span>（原 <span class="old">23-28%</span>）。</li>
+  <li>护身符上的「学徒的」词缀：法术伤害提高 <span class="buff">14-18%</span>（原 <span class="old">9-14%</span>）。</li>
+  <li>护身符上的「熟练的」词缀：法术伤害提高 <span class="buff">19-23%</span>（原 <span class="old">15-20%</span>）。</li>
+  <li>护身符上的「学者的」词缀：法术伤害提高 <span class="buff">24-28%</span>（原 <span class="old">21-26%</span>）。</li>
+  <li>护身符上的「教授的」词缀：法术伤害提高 <span class="buff">29-34%</span>（原 <span class="old">27-32%</span>）。</li>
+  <li>护身符上的「秘术师的」词缀：法术伤害提高 <span class="buff">35-41%</span>（原 <span class="old">33-38%</span>）。</li>
+  <li>护身符上的「咒术师的」词缀：法术伤害提高 <span class="buff">42-48%</span>（原 <span class="old">39-45%</span>）。</li>
+  </ul>
+</li>
+<li>戒指与护身符上的施法速度词缀现在出现频率提高 <span class="buff">25%</span>。</li>
+<li>戒指上的火焰、冰霜、闪电与混沌伤害提高词缀现在出现频率约提高 <span class="buff">50%</span>。</li>
+<li>戒指与护身符上的生命回复词缀现在出现频率降低 <span class="nerf">20%</span>。</li>
+<li>符文锻造的精致背心（Runeforged Exquisite Vest）现在提供 <span class="buff">340</span> 闪避值（原 <span class="old">187</span>）。</li>
+<li>在权杖核心词缀池中启用了两个「傀儡大师」（Puppet Master）词缀。</li>
+<li>54 级胸甲的属性需求降低约 <span class="buff">8%</span>。</li>
+</ul>
+
+<h2 id="atlas-tree" class="sec">舆图天赋树改动</h2>
+<ul class="pn">
+<li>为「随风而行」（On the Wind）新增了一个选项，允许阿兹梅里之灵被荆棘困住，从而在未被释放前不会影响任何怪物。</li>
+<li>「远古秘密神殿」现在还会提供：每击败一次建筑师并完成一个地形改造研究房间，就允许额外放置一个受限房间。如果更想要其他房间，这额外的放置次数不必用在在地形改造研究房间上。</li>
+<li>「邪恶武装」（Armaments of Evil）现在是一个多选节点，让深渊怪物掉落的 5 阶稀有物品获得你选择的：1 条亵渎词缀、10% 几率获得 2 条亵渎词缀，或最大插槽数。</li>
+<li>「民间安宁」（Civil Contentment）的入侵堡垒首领若你在与地图首领战斗时死亡，现在不再会重生。</li>
+</ul>
+
+<h2 id="other" class="sec">其他改动</h2>
+<ul class="pn">
+<li>首领身上的腐朽（Decay）在判定其行为以及可使用技能时，现在视为已损失生命。</li>
+<li>改进了第五章最终首领战中支援火力技能的视觉效果。</li>
+<li>向游戏最终区域新增了一种怪物：<b>锯齿害虫</b>（Serrated Vermin）。</li>
+<li>更新了世界地图上通灵塔避难所（The Ziggurat Refuge）的快速旅行按钮图标，使其与章节城镇快速旅行按钮区分。</li>
+<li>陵墓地图（Mausoleum Map）已调整，移除了首领战中的枯萎核心（Blighted Core）部分。现在可以立即与蹂躏枯萎魔（Ravaging Blightfiend）战斗。</li>
+<li>「降低石板显式词缀效果 x%」类属性现在会向上取整。</li>
+<li>你现在可以把鼠标悬停在怪物血条上的符文（Runes）上查看信息。</li>
+<li>远征引爆器的放置按钮在遭遇完成后现在会被移除。</li>
+<li>更新了通货仓库页的美术图。</li>
+<li>在裂隙生态区内的普通地图中，裂隙音乐不再播放整个区域。</li>
+<li>爬行哨兵（Crawler Sentinels）被肢解时现在会有视觉碎裂效果。</li>
+<li>更新了折射 I 辅助（Refraction I Support）、折射 II 辅助与征服辅助（Subjugation Support）的描述，以说明这些效果仅在受辅助的旗帜被放置时才生效。这不是功能性改动。</li>
+<li>更新了雪峰风暴（Tempest of the Snowy Peaks）与风暴之海导管（Conduit of the Stormy Seas）的技能描述，以更好地说明它们与投射物的行为。这不是功能性改动。</li>
+</ul>
+
+<h2 id="bug-fixes" class="sec">Bug 修复</h2>
+<ul class="pn">
+<li>暂时禁用了灵长之魂（Spirit of the Primate）的随机生成，直到它召唤的灵长类永不消失的问题得到解决。</li>
+<li>修复了火焰术契约（Pyromantic Pact）普洛斯彼罗钱币无法生效的 Bug。</li>
+<li>修复了不按住高亮动作按键也能点击瓦尔残迹关键词的 Bug。</li>
+<li>修复了阿兹梅里虫群（Azmerian Swarm）与贪婪虫群未被辅助宝石视为无法伤害的召唤物的 Bug。</li>
+<li>修复了精致背心（Exquisite Vest）在符文锻造时获得能量护盾的 Bug。</li>
+<li>修复了查尤拉执政官（Archon of Chayula）的龙卷风即使你在进入潜行前使用了执政官技能也会打破潜行的 Bug。</li>
+<li>修复了回响打击与先祖强化可能尝试强化无法被回响的技能、从而浪费次数的 Bug。</li>
+<li>修复了焚烧（Incinerate）的移动速度惩罚高于预期的 Bug。</li>
+<li>修复了制烛人传奇手套授予的制烛人的焚烧（Candlemaker's Incinerate）无法获得阶段的 Bug。</li>
+<li>修复了从天赋界面查看时马利加罗的抽取（Maligaro's Extraction）技能被描述为 1 级的 Bug。这只是显示 Bug。</li>
+<li>修复了蓝焰护腕（Blueflame Bracers）传奇物品触发的易爆冰霜技能会错误显示在技能栏上的 Bug。</li>
+<li>修复了龙骨拖刑（Keelhaul）的触发间歇泉技能会错误显示在技能栏上的 Bug。</li>
+<li>修复了蝰蛇之咬（Viper's Bite）的品质加成显示在打击标签页中但实际在那里没有效果的 Bug。这纯粹是描述性改动。</li>
+<li>修复了传奇法杖低语之冰（The Whispering Ice）与传奇护身符潘德莫尼乌斯（Pandemonius）授予的冰之心技能无法被伤害辅助宝石辅助的 Bug。</li>
+<li>修复了玛科托的诅咒之刃（Makoto's Cursed Blade）的混沌伤害减益可能施加给盟友的 Bug。</li>
+<li>修复了在拖动装饰物时交换仓库物品，镜头可能卡在藏身处编辑模式中的 Bug。</li>
+<li>修复了打开或关闭特定 UI 元素时的屏幕闪烁 Bug。</li>
+<li>修复了渗流地图与停尸房地图（Seepage and Mortuary maps）中的大镜有时无法到达的 Bug。</li>
+<li>修复了刺客的鲜血追猎者技能可能需要很长时间才能触发的 Bug。</li>
+<li>修复了若你有使击杀效果触发两次的效果，刺客鲜血追猎者的治疗不会触发两次的 Bug。死亡匕首在这种情况下原本会正确触发两次，但现在触发被错开以便更明显。</li>
+<li>修复了奥术岛藏身处（Arcane Isle Hideout）中缺失的部分视觉效果。</li>
+<li>修复了显著天赋灾变（Cataclysm）可能导致熔岩裂隙的余震比每 4 秒一次更频繁的 Bug。</li>
+<li>修复了侍从在判断能否使用技能宝石时考虑玩家的属性而不是他自己的属性的 Bug。</li>
+<li>修复了使用控制器游玩时拥有第三套武器套装的玩家无法分配被动技能的 Bug。</li>
+<li>修复了进入新区域时最大黑暗可能重置为 30 的 Bug。</li>
+<li>修复了装备阿尔法之啸（Alpha's Howl）的侍从会禁用自身技能的 Bug。</li>
+<li>修复了闲置之手（Idle Hands）可能在玩家死亡时生成傀儡的 Bug。</li>
+<li>修复了旋转突袭、风爆与冰霜之牙的微交易版本未正确显示其视觉效果的 Bug。</li>
+<li>修复了公开仓库页名称被强制更新为严格的通货上架格式的 Bug。</li>
+<li>修复了遗留的交易仓库上架物品被重新格式化为去除小数值的 Bug。</li>
+<li>修复了仅可移除的仓库页可以被设为公开的 Bug。</li>
+<li>修复了部分舆图节点连接无效或缺失的 Bug。</li>
+<li>修复了无法伤害的召唤物能通过「最后一口气」辅助宝石与苍白君主的命令珠宝死亡的 Bug。</li>
+<li>修复了野性形态玩家若副手持非军用武器，武器伤害会被忽略的 Bug。</li>
+<li>修复了会导致野性形态玩家在使用变形技能后立即失去变形形态的 Bug。</li>
+<li>修复了阻止法术图腾使用烈焰爆破的 Bug。</li>
+<li>修复了皇家奇术师多里亚尼使用的烈焰爆破在视觉上与其伤害不同步的罕见 Bug。</li>
+<li>修复了带有「科马基之血印」（Bloodmarked by Komaki）锻造标记的权杖无法重铸的 Bug。</li>
+<li>修复了由词缀授予的加速生长技能错误使用了恶性生长技能属性的 Bug。</li>
+<li>修复了某些技能触发的冰碎片无论投射物速度如何都无法飞行长距离的 Bug。对于该 Bug 影响了技能基础投射物散射行为的情况，已做了补偿性调整以尽可能保留之前的基础行为。</li>
+<li>修复了黑血预兆、君主预兆与领主预兆对剑、陷阱和匕首无效的 Bug。</li>
+<li>修复了最后挽歌（The Last Lament）的安魂曲技能若在持续时间结束时未能切换到另一种弹药技能就会拥有无限持续时间的 Bug。最后挽歌上「开火时牺牲生命以免消耗最后一支弩矢」的词缀现在不再从倒数第二支弩矢就开始牺牲生命。</li>
+<li>修复了使用控制器时无法查看敌人身上减益的 Bug。</li>
+<li>修复了使用控制器时远征炸药教程显示键盘按键的 Bug。</li>
+<li>修复了草原大远征中受困的阿兹梅里之灵只能出现单一品种的 Bug。</li>
+<li>修复了舆图天赋「德鲁伊之光」（Light of the Draíocht）未能启用神圣狐狸的 Bug。</li>
+<li>修复了闭幕世界地图后征服者军队管理窗口可能仍然打开的 Bug。</li>
+<li>修复了征服者城堡升级界面在合作模式下显示错误阵营和/或给予错误玩家窗口控制权的若干 Bug。</li>
+<li>修复了可能阻止玩家看到己方阵营控制的城堡周围区域的 Bug。</li>
+<li>修复了从凶兆村庄首领竞技场使用检查点重生功能会把你困在实例中的 Bug。</li>
+<li>修复了区域内存在多个补给箱时，打开第一个补给箱就完成补给地图目标的 Bug。</li>
+<li>修复了：对一件带有「赋予技能」词缀的物品进行符文锻造时，该技能会被从物品上移除的 Bug。</li>
+<li>修复了镶嵌在装备插槽中的钻石珠宝会显示红宝石珠宝图标的 Bug。</li>
+<li>修复了多人游戏中堕落庄园（Fallen Estates）的高阶圣堂武士庄园入口对队友不可见的 Bug。</li>
+<li>修复了在拥有另一个兽群伙伴技能激活时关闭狼群技能可能引发的 Bug。</li>
+<li>修复了触发特定技能可能移除你正在施放技能的移动速度惩罚的 Bug。</li>
+<li>修复了法术图腾不消耗暴击球的 Bug。</li>
+<li>修复了 7 个客户端崩溃。</li>
+</ul>
+
+
+<footer>
+  <p>本译文由 AI 辅助翻译，术语参考《流放之路 2》官方中文客户端、<a href="https://poe2db.tw/cn/" target="_blank" rel="noopener">POE2DB</a> 与 <a href="https://www.poe2wiki.net/wiki/Version_1.0.0c" target="_blank" rel="noopener">POE2 Wiki</a> 校对。</p>
+  <p>原文版权归 Grinding Gear Games 所有。若与官方中文公告存在差异，以官方为准。</p>
+</footer>
+
+</div>
+<script>
+window.addEventListener('beforeprint', function () {
+  document.querySelectorAll('details.spoiler').forEach(function (d) { d.open = true; });
+});
+</script>
+</body>
+</html>
