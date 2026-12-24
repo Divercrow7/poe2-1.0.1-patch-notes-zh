@@ -122,6 +122,12 @@ table.mini th{background:var(--panel2);color:var(--gold);white-space:nowrap;font
 table.mini td:first-child{white-space:nowrap;color:#d8cfc2}
 table.mini tr:nth-child(even) td{background:rgba(255,255,255,.012)}
 
+.icon-grid{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 8px}
+.icon-grid figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px 8px;width:132px;text-align:center}
+.icon-grid img{display:block;height:96px;width:auto;max-width:100%;margin:0 auto 8px;object-fit:contain}
+.icon-grid figcaption{font-size:12.5px;line-height:1.45;color:#cfc6b8}
+.icon-grid figure.wide img{height:116px}
+
 @media print{
   body{background:#fff;color:#1a1a1a;font-size:12pt}
   header.hero{background:none;border-bottom:2px solid #c8a951}
